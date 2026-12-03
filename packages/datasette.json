@@ -110,7 +110,7 @@
     "yanked": false,
     "yanked_reason": null
   },
-  "last_serial": 44452142,
+  "last_serial": 44495355,
   "ownership": {
     "organization": null,
     "roles": [
@@ -7649,6 +7649,54 @@
         "upload_time": "2026-12-01T23:13:52",
         "upload_time_iso_8601": "2026-12-01T23:13:52.189017Z",
         "url": "https://files.pythonhosted.org/packages/58/73/afd49e6f3cd8631c8d0531f41c0041c01422c386ff77dd502c70edd0da3b/datasette-1.0a46.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.0a47": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "2484efc41f0cb522a1277ad1c40ae72599020a45e5bf1b9652dd893598036486"
+        },
+        "digests": {
+          "blake2b_256": "4adea7a9d39c21e3c15768f0c51263750c388d898c0e1cd1ce923307cee273a9",
+          "md5": "54db2a72603f88b1ed4137bb6b1d7283",
+          "sha256": "cb6c889db328d77ff8ef94ea1a172172201ea57f9177671163818c93b249eda5"
+        },
+        "downloads": -1,
+        "filename": "datasette-1.0a47-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "54db2a72603f88b1ed4137bb6b1d7283",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": ">=3.11",
+        "size": 896467,
+        "upload_time": "2026-12-02T20:15:26",
+        "upload_time_iso_8601": "2026-12-02T20:15:26.692001Z",
+        "url": "https://files.pythonhosted.org/packages/4a/de/a7a9d39c21e3c15768f0c51263750c388d898c0e1cd1ce923307cee273a9/datasette-1.0a47-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "0d3a1e7879b2fceaf5d0e172f9a791cf131b7a07a80a5e9d234c16e4aa7da58b",
+          "md5": "8337c7a29bd302cb3d3c12906665b36d",
+          "sha256": "a7e5e6d0a030426f20fefaea586b86c1750abed71f204a11a06113af3cc34a16"
+        },
+        "downloads": -1,
+        "filename": "datasette-1.0a47.tar.gz",
+        "has_sig": false,
+        "md5_digest": "8337c7a29bd302cb3d3c12906665b36d",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": ">=3.11",
+        "size": 1353830,
+        "upload_time": "2026-12-02T20:15:28",
+        "upload_time_iso_8601": "2026-12-02T20:15:28.498138Z",
+        "url": "https://files.pythonhosted.org/packages/0d/3a/1e7879b2fceaf5d0e172f9a791cf131b7a07a80a5e9d234c16e4aa7da58b/datasette-1.0a47.tar.gz",
         "yanked": false,
         "yanked_reason": null
       }
