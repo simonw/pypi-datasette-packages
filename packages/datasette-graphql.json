@@ -47,7 +47,7 @@
     "yanked": false,
     "yanked_reason": null
   },
-  "last_serial": 35911094,
+  "last_serial": 44545267,
   "ownership": {
     "organization": null,
     "roles": [
@@ -1974,6 +1974,54 @@
         "upload_time": "2026-04-08T18:33:55",
         "upload_time_iso_8601": "2026-04-08T18:33:55.591860Z",
         "url": "https://files.pythonhosted.org/packages/03/fd/30f522403ed3e49417904392bcfad409633a45c0fcc154837ab7845d1623/datasette_graphql-3.0a1.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "3.1a0": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "e6a6527ed46a009750dbb7b3e13f911ad242961a25647305d71f0c8b4bc39e35"
+        },
+        "digests": {
+          "blake2b_256": "c53d3ed02e10e0302efdeb6c96b3daede5e67ae213163cfb66345e36aab61a46",
+          "md5": "fd9522408892f583703f207b7ead6a6c",
+          "sha256": "73160d1d6e29b4cb579f0a3e63d9e2ed02923835279b93a0264ef13018a6c0cd"
+        },
+        "downloads": -1,
+        "filename": "datasette_graphql-3.1a0-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "fd9522408892f583703f207b7ead6a6c",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": ">=3.11",
+        "size": 685614,
+        "upload_time": "2026-12-03T19:06:04",
+        "upload_time_iso_8601": "2026-12-03T19:06:04.722141Z",
+        "url": "https://files.pythonhosted.org/packages/c5/3d/3ed02e10e0302efdeb6c96b3daede5e67ae213163cfb66345e36aab61a46/datasette_graphql-3.1a0-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "4cf6aa04fc3e342441354c86e833916fec22468d6a3e625e9c66c7b377a2c3e3",
+          "md5": "b5a76c42a1ba11c678b552a9fd102f70",
+          "sha256": "c5f61a181dad51cf073e0739d20965190fb48b1f2825abb215ceba8971a4f239"
+        },
+        "downloads": -1,
+        "filename": "datasette_graphql-3.1a0.tar.gz",
+        "has_sig": false,
+        "md5_digest": "b5a76c42a1ba11c678b552a9fd102f70",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": ">=3.11",
+        "size": 684005,
+        "upload_time": "2026-12-03T19:06:06",
+        "upload_time_iso_8601": "2026-12-03T19:06:06.923785Z",
+        "url": "https://files.pythonhosted.org/packages/4c/f6/aa04fc3e342441354c86e833916fec22468d6a3e625e9c66c7b377a2c3e3/datasette_graphql-3.1a0.tar.gz",
         "yanked": false,
         "yanked_reason": null
       }
