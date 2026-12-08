@@ -14,6 +14,7 @@
       "Programming Language :: Python :: 3.12",
       "Programming Language :: Python :: 3.13",
       "Programming Language :: Python :: 3.14",
+      "Programming Language :: Python :: 3.15",
       "Topic :: Database"
     ],
     "description": "<img src=\"https://datasette.io/static/datasette-logo.svg\" alt=\"Datasette\">\n\n[![PyPI](https://img.shields.io/pypi/v/datasette.svg)](https://pypi.org/project/datasette/)\n[![Changelog](https://img.shields.io/github/v/release/simonw/datasette?label=changelog)](https://docs.datasette.io/en/stable/changelog.html)\n[![Python 3.x](https://img.shields.io/pypi/pyversions/datasette.svg?logo=python&logoColor=white)](https://pypi.org/project/datasette/)\n[![Tests](https://github.com/simonw/datasette/workflows/Test/badge.svg)](https://github.com/simonw/datasette/actions?query=workflow%3ATest)\n[![Documentation Status](https://readthedocs.org/projects/datasette/badge/?version=latest)](https://docs.datasette.io/en/latest/?badge=latest)\n[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/simonw/datasette/blob/main/LICENSE)\n[![docker: datasette](https://img.shields.io/badge/docker-datasette-blue)](https://hub.docker.com/r/datasetteproject/datasette)\n[![discord](https://img.shields.io/discord/823971286308356157?label=discord)](https://discord.gg/ktd74dm5mw)\n\n*An open source multi-tool for exploring and publishing data*\n\nDatasette is a tool for exploring and publishing data. It helps people take data of any shape or size and publish that as an interactive, explorable website and accompanying API.\n\nDatasette is aimed at data journalists, museum curators, archivists, local governments, scientists, researchers and anyone else who has data that they wish to share with the world.\n\n[Explore a demo](https://global-power-plants.datasettes.com/global-power-plants/global-power-plants), watch [a video about the project](https://simonwillison.net/2021/Feb/7/video/) or try it out by [uploading and publishing your own CSV data](https://docs.datasette.io/en/stable/getting_started.html#try-datasette-without-installing-anything-using-glitch).\n\n* [datasette.io](https://datasette.io/) is the official project website\n* Latest [Datasette News](https://datasette.io/news)\n* Comprehensive documentation: https://docs.datasette.io/\n* Examples: https://datasette.io/examples\n* Live demo of current `main` branch: https://latest.datasette.io/\n* Questions, feedback or want to talk about the project? Join our [Discord](https://discord.gg/ktd74dm5mw)\n\nWant to stay up-to-date with the project? Subscribe to the [Datasette newsletter](https://datasette.substack.com/) for tips, tricks and news on what's new in the Datasette ecosystem.\n\n## Installation\n\nIf you are on a Mac, [Homebrew](https://brew.sh/) is the easiest way to install Datasette:\n\n    brew install datasette\n\nYou can also install it using `pip` or `pipx`:\n\n    pip install datasette\n\nDatasette requires Python 3.7 or higher. We also have [detailed installation instructions](https://docs.datasette.io/en/stable/installation.html) covering other options such as Docker.\n\n## Basic usage\n\n    datasette serve path/to/database.db\n\nThis will start a web server on port 8001 - visit http://localhost:8001/ to access the web interface.\n\n`serve` is the default subcommand, you can omit it if you like.\n\nUse Chrome on OS X? You can run datasette against your browser history like so:\n\n     datasette ~/Library/Application\\ Support/Google/Chrome/Default/History --nolock\n\nNow visiting http://localhost:8001/History/downloads will show you a web interface to browse your downloads data:\n\n![Downloads table rendered by datasette](https://static.simonwillison.net/static/2017/datasette-downloads.png)\n\n## metadata.json\n\nIf you want to include licensing and source information in the generated datasette website you can do so using a JSON file that looks something like this:\n\n    {\n        \"title\": \"Five Thirty Eight\",\n        \"license\": \"CC Attribution 4.0 License\",\n        \"license_url\": \"http://creativecommons.org/licenses/by/4.0/\",\n        \"source\": \"fivethirtyeight/data on GitHub\",\n        \"source_url\": \"https://github.com/fivethirtyeight/data\"\n    }\n\nSave this in `metadata.json` and run Datasette like so:\n\n    datasette serve fivethirtyeight.db -m metadata.json\n\nThe license and source information will be displayed on the index page and in the footer. They will also be included in the JSON produced by the API.\n\n## datasette publish\n\nIf you have [Heroku](https://heroku.com/) or [Google Cloud Run](https://cloud.google.com/run/) configured, Datasette can deploy one or more SQLite databases to the internet with a single command:\n\n    datasette publish heroku database.db\n\nOr:\n\n    datasette publish cloudrun database.db\n\nThis will create a docker image containing both the datasette application and the specified SQLite database files. It will then deploy that image to Heroku or Cloud Run and give you a URL to access the resulting website and API.\n\nSee [Publishing data](https://docs.datasette.io/en/stable/publish.html) in the documentation for more details.\n\n## Datasette Lite\n\n[Datasette Lite](https://lite.datasette.io/) is Datasette packaged using WebAssembly so that it runs entirely in your browser, no Python web application server required. Read more about that in the [Datasette Lite documentation](https://github.com/simonw/datasette-lite/blob/main/README.md).\n",
@@ -66,7 +67,7 @@
       "test",
       "rich"
     ],
-    "release_url": "https://pypi.org/project/datasette/0.65.6/",
+    "release_url": "https://pypi.org/project/datasette/0.65.7/",
     "requires_dist": [
       "asgiref>=3.2.10",
       "click>=7.1.1",
@@ -106,11 +107,11 @@
     ],
     "requires_python": ">=3.10",
     "summary": "An open source multi-tool for exploring and publishing data",
-    "version": "0.65.6",
+    "version": "0.65.7",
     "yanked": false,
     "yanked_reason": null
   },
-  "last_serial": 44495355,
+  "last_serial": 44758354,
   "ownership": {
     "organization": null,
     "roles": [
@@ -5585,6 +5586,54 @@
         "yanked_reason": null
       }
     ],
+    "0.65.7": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "89125c82070231c9f39820c052e62514f1b67ecfce03ec7e0546a4e98b51607a"
+        },
+        "digests": {
+          "blake2b_256": "5cf6ee8bdb9c1c2022ee732da59c22664fe1fd3d312adb5d2b347206f037df27",
+          "md5": "8ddbb9cef41b0500e26918c9d21331e2",
+          "sha256": "7c4469c24061be34643e6a807055d3d39969df9484dd8bc16757c1eb1d2a81df"
+        },
+        "downloads": -1,
+        "filename": "datasette-0.65.7-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "8ddbb9cef41b0500e26918c9d21331e2",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": ">=3.10",
+        "size": 399703,
+        "upload_time": "2026-12-08T03:37:24",
+        "upload_time_iso_8601": "2026-12-08T03:37:24.060293Z",
+        "url": "https://files.pythonhosted.org/packages/5c/f6/ee8bdb9c1c2022ee732da59c22664fe1fd3d312adb5d2b347206f037df27/datasette-0.65.7-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "9c029eeb44b10cb46790cd959777af156582a1b0de527c25fbfae4a9fe2b5a3c",
+          "md5": "9c4e8156c413b054e7fc066c842ff059",
+          "sha256": "f0bc2b58129f88ad8b46bdaf35f6e036883b326cdeb922e29739427d35aa16ee"
+        },
+        "downloads": -1,
+        "filename": "datasette-0.65.7.tar.gz",
+        "has_sig": false,
+        "md5_digest": "9c4e8156c413b054e7fc066c842ff059",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": ">=3.10",
+        "size": 417157,
+        "upload_time": "2026-12-08T03:37:25",
+        "upload_time_iso_8601": "2026-12-08T03:37:25.464391Z",
+        "url": "https://files.pythonhosted.org/packages/9c/02/9eeb44b10cb46790cd959777af156582a1b0de527c25fbfae4a9fe2b5a3c/datasette-0.65.7.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
     "0.8": [
       {
         "comment_text": "",
@@ -7946,24 +7995,24 @@
     {
       "comment_text": null,
       "core-metadata": {
-        "sha256": "b3938ed1cf7d0b3c9f917cb6ae978074c0b40987046fecebc84639edcecab806"
+        "sha256": "89125c82070231c9f39820c052e62514f1b67ecfce03ec7e0546a4e98b51607a"
       },
       "digests": {
-        "blake2b_256": "adeaf9ebc64feefdd689872853a51f537a8f4a38158a8d41c3e8e14a0b67f3a2",
-        "md5": "809beec8b1bd9ba9a0031740ee8ffe08",
-        "sha256": "08d1d1b424dbccfe62da81486cf3a63fa0317ce45c512aafb7bef29521dbdca5"
+        "blake2b_256": "5cf6ee8bdb9c1c2022ee732da59c22664fe1fd3d312adb5d2b347206f037df27",
+        "md5": "8ddbb9cef41b0500e26918c9d21331e2",
+        "sha256": "7c4469c24061be34643e6a807055d3d39969df9484dd8bc16757c1eb1d2a81df"
       },
       "downloads": -1,
-      "filename": "datasette-0.65.6-py3-none-any.whl",
+      "filename": "datasette-0.65.7-py3-none-any.whl",
       "has_sig": false,
-      "md5_digest": "809beec8b1bd9ba9a0031740ee8ffe08",
+      "md5_digest": "8ddbb9cef41b0500e26918c9d21331e2",
       "packagetype": "bdist_wheel",
       "python_version": "py3",
       "requires_python": ">=3.10",
-      "size": 399636,
-      "upload_time": "2026-11-15T23:21:12",
-      "upload_time_iso_8601": "2026-11-15T23:21:12.969558Z",
-      "url": "https://files.pythonhosted.org/packages/ad/ea/f9ebc64feefdd689872853a51f537a8f4a38158a8d41c3e8e14a0b67f3a2/datasette-0.65.6-py3-none-any.whl",
+      "size": 399703,
+      "upload_time": "2026-12-08T03:37:24",
+      "upload_time_iso_8601": "2026-12-08T03:37:24.060293Z",
+      "url": "https://files.pythonhosted.org/packages/5c/f6/ee8bdb9c1c2022ee732da59c22664fe1fd3d312adb5d2b347206f037df27/datasette-0.65.7-py3-none-any.whl",
       "yanked": false,
       "yanked_reason": null
     },
@@ -7971,21 +8020,21 @@
       "comment_text": null,
       "core-metadata": false,
       "digests": {
-        "blake2b_256": "4f8e5f25ff516c606ee9dfa59c39bc1c1127ae503b557779ac7279cf1624c053",
-        "md5": "2dc1904e423ea26a6d9e7194d82948cc",
-        "sha256": "ec3f5407d1f18b6afa773a18ad4989b77b23497cc0e1036fb37636d562b7afbc"
+        "blake2b_256": "9c029eeb44b10cb46790cd959777af156582a1b0de527c25fbfae4a9fe2b5a3c",
+        "md5": "9c4e8156c413b054e7fc066c842ff059",
+        "sha256": "f0bc2b58129f88ad8b46bdaf35f6e036883b326cdeb922e29739427d35aa16ee"
       },
       "downloads": -1,
-      "filename": "datasette-0.65.6.tar.gz",
+      "filename": "datasette-0.65.7.tar.gz",
       "has_sig": false,
-      "md5_digest": "2dc1904e423ea26a6d9e7194d82948cc",
+      "md5_digest": "9c4e8156c413b054e7fc066c842ff059",
       "packagetype": "sdist",
       "python_version": "source",
       "requires_python": ">=3.10",
-      "size": 416891,
-      "upload_time": "2026-11-15T23:21:14",
-      "upload_time_iso_8601": "2026-11-15T23:21:14.666793Z",
-      "url": "https://files.pythonhosted.org/packages/4f/8e/5f25ff516c606ee9dfa59c39bc1c1127ae503b557779ac7279cf1624c053/datasette-0.65.6.tar.gz",
+      "size": 417157,
+      "upload_time": "2026-12-08T03:37:25",
+      "upload_time_iso_8601": "2026-12-08T03:37:25.464391Z",
+      "url": "https://files.pythonhosted.org/packages/9c/02/9eeb44b10cb46790cd959777af156582a1b0de527c25fbfae4a9fe2b5a3c/datasette-0.65.7.tar.gz",
       "yanked": false,
       "yanked_reason": null
     }
