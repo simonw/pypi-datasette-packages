@@ -8,11 +8,11 @@
       "Intended Audience :: Developers",
       "Intended Audience :: End Users/Desktop",
       "Intended Audience :: Science/Research",
-      "Programming Language :: Python :: 3.10",
       "Programming Language :: Python :: 3.11",
       "Programming Language :: Python :: 3.12",
       "Programming Language :: Python :: 3.13",
       "Programming Language :: Python :: 3.14",
+      "Programming Language :: Python :: 3.15",
       "Topic :: Database"
     ],
     "description": "# sqlite-utils\n\n[![PyPI](https://img.shields.io/pypi/v/sqlite-utils.svg)](https://pypi.org/project/sqlite-utils/)\n[![Changelog](https://img.shields.io/github/v/release/simonw/sqlite-utils?include_prereleases&label=changelog)](https://sqlite-utils.datasette.io/en/stable/changelog.html)\n[![Python 3.x](https://img.shields.io/pypi/pyversions/sqlite-utils.svg?logo=python&logoColor=white)](https://pypi.org/project/sqlite-utils/)\n[![Tests](https://github.com/simonw/sqlite-utils/workflows/Test/badge.svg)](https://github.com/simonw/sqlite-utils/actions?query=workflow%3ATest)\n[![Documentation Status](https://readthedocs.org/projects/sqlite-utils/badge/?version=stable)](http://sqlite-utils.datasette.io/en/stable/?badge=stable)\n[![codecov](https://codecov.io/gh/simonw/sqlite-utils/branch/main/graph/badge.svg)](https://codecov.io/gh/simonw/sqlite-utils)\n[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/simonw/sqlite-utils/blob/main/LICENSE)\n[![discord](https://img.shields.io/discord/823971286308356157?label=discord)](https://discord.gg/Ass7bCAMDw)\n\nPython CLI utility and library for manipulating SQLite databases.\n\n## Some feature highlights\n\n- [Pipe JSON](https://sqlite-utils.datasette.io/en/stable/cli.html#inserting-json-data) (or [CSV or TSV](https://sqlite-utils.datasette.io/en/stable/cli.html#inserting-csv-or-tsv-data)) directly into a new SQLite database file, automatically creating a table with the appropriate schema\n- [Run in-memory SQL queries](https://sqlite-utils.datasette.io/en/stable/cli.html#querying-data-directly-using-an-in-memory-database), including joins, directly against data in CSV, TSV or JSON files and view the results\n- [Configure SQLite full-text search](https://sqlite-utils.datasette.io/en/stable/cli.html#configuring-full-text-search) against your database tables and run search queries against them, ordered by relevance\n- Run [transformations against your tables](https://sqlite-utils.datasette.io/en/stable/cli.html#transforming-tables) to make schema changes that SQLite `ALTER TABLE` does not directly support, such as changing the type of a column\n- [Extract columns](https://sqlite-utils.datasette.io/en/stable/cli.html#extracting-columns-into-a-separate-table) into separate tables to better normalize your existing data\n- [Manage database migrations](https://sqlite-utils.datasette.io/en/stable/migrations.html) using Python migration files and the `sqlite-utils migrate` command\n- [Install plugins](https://sqlite-utils.datasette.io/en/stable/plugins.html) to add custom SQL functions and additional features\n\nUpgrading from sqlite-utils 3.x? See the [4.0 upgrade guide](https://sqlite-utils.datasette.io/en/stable/upgrading.html#upgrading-from-3-x-to-4-0).\n\nRead more on my blog, in this series of posts on [New features in sqlite-utils](https://simonwillison.net/series/sqlite-utils-features/) and other [entries tagged sqlite-utils](https://simonwillison.net/tags/sqlite-utils/).\n\n## Installation\n\n    pip install sqlite-utils\n\nOr if you use [Homebrew](https://brew.sh/) for macOS:\n\n    brew install sqlite-utils\n\n## Using as a CLI tool\n\nNow you can do things with the CLI utility like this:\n\n    $ sqlite-utils memory dogs.csv \"select * from t\"\n    [{\"id\": 1, \"age\": 4, \"name\": \"Cleo\"},\n     {\"id\": 2, \"age\": 2, \"name\": \"Pancakes\"}]\n\n    $ sqlite-utils insert dogs.db dogs dogs.csv --csv\n    [####################################]  100%\n\n    $ sqlite-utils tables dogs.db --counts\n    [{\"table\": \"dogs\", \"count\": 2}]\n\n    $ sqlite-utils dogs.db \"select id, name from dogs\"\n    [{\"id\": 1, \"name\": \"Cleo\"},\n     {\"id\": 2, \"name\": \"Pancakes\"}]\n\n    $ sqlite-utils dogs.db \"select * from dogs\" --csv\n    id,age,name\n    1,4,Cleo\n    2,2,Pancakes\n\n    $ sqlite-utils dogs.db \"select * from dogs\" --table\n      id    age  name\n    ----  -----  --------\n       1      4  Cleo\n       2      2  Pancakes\n\nYou can import JSON data into a new database table like this:\n\n    $ curl https://api.github.com/repos/simonw/sqlite-utils/releases \\\n        | sqlite-utils insert releases.db releases - --pk id\n\nOr for data in a CSV file:\n\n    $ sqlite-utils insert dogs.db dogs dogs.csv --csv\n\n`sqlite-utils memory` lets you import CSV or JSON data into an in-memory database and run SQL queries against it in a single command:\n\n    $ cat dogs.csv | sqlite-utils memory - \"select name, age from stdin\"\n\nSee the [full CLI documentation](https://sqlite-utils.datasette.io/en/stable/cli.html) for comprehensive coverage of many more commands.\n\n## Using as a library\n\nYou can also `import sqlite_utils` and use it as a Python library like this:\n\n```python\nimport sqlite_utils\ndb = sqlite_utils.Database(\"demo_database.db\")\n# This line creates a \"dogs\" table if one does not already exist:\ndb[\"dogs\"].insert_all([\n    {\"id\": 1, \"age\": 4, \"name\": \"Cleo\"},\n    {\"id\": 2, \"age\": 2, \"name\": \"Pancakes\"}\n], pk=\"id\")\n```\n\nCheck out the [full library documentation](https://sqlite-utils.datasette.io/en/stable/python-api.html) for everything else you can do with the Python library.\n\n## Related projects\n\n* [Datasette](https://datasette.io/): A tool for exploring and publishing data\n* [csvs-to-sqlite](https://github.com/simonw/csvs-to-sqlite): Convert CSV files into a SQLite database\n* [db-to-sqlite](https://github.com/simonw/db-to-sqlite): CLI tool for exporting a MySQL or PostgreSQL database as a SQLite file\n* [dogsheep](https://dogsheep.github.io/): A family of tools for personal analytics, built on top of `sqlite-utils`\n",
@@ -48,7 +48,7 @@
       "Issues": "https://github.com/simonw/sqlite-utils/issues"
     },
     "provides_extra": null,
-    "release_url": "https://pypi.org/project/sqlite-utils/4.2.2/",
+    "release_url": "https://pypi.org/project/sqlite-utils/4.3/",
     "requires_dist": [
       "click>=8.3.1",
       "click-default-group>=1.2.3",
@@ -58,13 +58,13 @@
       "tabulate",
       "pip"
     ],
-    "requires_python": ">=3.10",
+    "requires_python": ">=3.11",
     "summary": "CLI tool and Python library for manipulating SQLite databases",
-    "version": "4.2.2",
+    "version": "4.3",
     "yanked": false,
     "yanked_reason": null
   },
-  "last_serial": 44349045,
+  "last_serial": 44918568,
   "ownership": {
     "organization": null,
     "roles": [
@@ -5430,30 +5430,78 @@
         "yanked": false,
         "yanked_reason": null
       }
+    ],
+    "4.3": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "45d152a84558599dd5e2583787420302bcfae2a8efba2a48dc62d183bcc0d5c1"
+        },
+        "digests": {
+          "blake2b_256": "02959c8933d052aaa72ed25e37af38aac1d45209622ef699436a5f685ba226cc",
+          "md5": "5faa5a74a3b7036c1fb3421121d2d203",
+          "sha256": "19651da10642eb267809992cd315c0b9ba34fae40b59deb12ad98e34f23f6743"
+        },
+        "downloads": -1,
+        "filename": "sqlite_utils-4.3-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "5faa5a74a3b7036c1fb3421121d2d203",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": ">=3.11",
+        "size": 117591,
+        "upload_time": "2026-12-10T23:23:14",
+        "upload_time_iso_8601": "2026-12-10T23:23:14.876101Z",
+        "url": "https://files.pythonhosted.org/packages/02/95/9c8933d052aaa72ed25e37af38aac1d45209622ef699436a5f685ba226cc/sqlite_utils-4.3-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "ee8b0a7883f71406b9b52183159c11de629f540c8dae8a0ce56f39fc6c7796ce",
+          "md5": "f4c2089bcf05b859375bb73385f06238",
+          "sha256": "2a53f1d7942c5cc7d8cc4d1cc75007d348c9741e3f86aee757f2bc095c97c92c"
+        },
+        "downloads": -1,
+        "filename": "sqlite_utils-4.3.tar.gz",
+        "has_sig": false,
+        "md5_digest": "f4c2089bcf05b859375bb73385f06238",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": ">=3.11",
+        "size": 356698,
+        "upload_time": "2026-12-10T23:23:16",
+        "upload_time_iso_8601": "2026-12-10T23:23:16.397339Z",
+        "url": "https://files.pythonhosted.org/packages/ee/8b/0a7883f71406b9b52183159c11de629f540c8dae8a0ce56f39fc6c7796ce/sqlite_utils-4.3.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
     ]
   },
   "urls": [
     {
       "comment_text": null,
       "core-metadata": {
-        "sha256": "9ebee298d3bbbf32ab2602cd5980e1069de4d36ed7714447763ee57ba3ea6e85"
+        "sha256": "45d152a84558599dd5e2583787420302bcfae2a8efba2a48dc62d183bcc0d5c1"
       },
       "digests": {
-        "blake2b_256": "c759ce540c9709911e7e120419ceea3a39c79449be620ac3902dfae4a7fd9cc7",
-        "md5": "be380919f17dcb90e43019f22acb51c5",
-        "sha256": "e92aa6c2bcefa1877cbd56e8da6fe3924ca5b45954f98e7d738c49d19325fa0d"
+        "blake2b_256": "02959c8933d052aaa72ed25e37af38aac1d45209622ef699436a5f685ba226cc",
+        "md5": "5faa5a74a3b7036c1fb3421121d2d203",
+        "sha256": "19651da10642eb267809992cd315c0b9ba34fae40b59deb12ad98e34f23f6743"
       },
       "downloads": -1,
-      "filename": "sqlite_utils-4.2.2-py3-none-any.whl",
+      "filename": "sqlite_utils-4.3-py3-none-any.whl",
       "has_sig": false,
-      "md5_digest": "be380919f17dcb90e43019f22acb51c5",
+      "md5_digest": "5faa5a74a3b7036c1fb3421121d2d203",
       "packagetype": "bdist_wheel",
       "python_version": "py3",
-      "requires_python": ">=3.10",
-      "size": 101598,
-      "upload_time": "2026-11-29T22:30:46",
-      "upload_time_iso_8601": "2026-11-29T22:30:46.980557Z",
-      "url": "https://files.pythonhosted.org/packages/c7/59/ce540c9709911e7e120419ceea3a39c79449be620ac3902dfae4a7fd9cc7/sqlite_utils-4.2.2-py3-none-any.whl",
+      "requires_python": ">=3.11",
+      "size": 117591,
+      "upload_time": "2026-12-10T23:23:14",
+      "upload_time_iso_8601": "2026-12-10T23:23:14.876101Z",
+      "url": "https://files.pythonhosted.org/packages/02/95/9c8933d052aaa72ed25e37af38aac1d45209622ef699436a5f685ba226cc/sqlite_utils-4.3-py3-none-any.whl",
       "yanked": false,
       "yanked_reason": null
     },
@@ -5461,21 +5509,21 @@
       "comment_text": null,
       "core-metadata": false,
       "digests": {
-        "blake2b_256": "ca02e627be6718f4fe6afc16c803d76efd2cddee47d8a929ca6ba244d8f98427",
-        "md5": "103b543fb1defdb4b445fbf707cfc7c3",
-        "sha256": "5c54dc4d77260b44e8d0ccf4461c321c40ca1451dd6b6a63398ed058722aff13"
+        "blake2b_256": "ee8b0a7883f71406b9b52183159c11de629f540c8dae8a0ce56f39fc6c7796ce",
+        "md5": "f4c2089bcf05b859375bb73385f06238",
+        "sha256": "2a53f1d7942c5cc7d8cc4d1cc75007d348c9741e3f86aee757f2bc095c97c92c"
       },
       "downloads": -1,
-      "filename": "sqlite_utils-4.2.2.tar.gz",
+      "filename": "sqlite_utils-4.3.tar.gz",
       "has_sig": false,
-      "md5_digest": "103b543fb1defdb4b445fbf707cfc7c3",
+      "md5_digest": "f4c2089bcf05b859375bb73385f06238",
       "packagetype": "sdist",
       "python_version": "source",
-      "requires_python": ">=3.10",
-      "size": 322772,
-      "upload_time": "2026-11-29T22:30:48",
-      "upload_time_iso_8601": "2026-11-29T22:30:48.270268Z",
-      "url": "https://files.pythonhosted.org/packages/ca/02/e627be6718f4fe6afc16c803d76efd2cddee47d8a929ca6ba244d8f98427/sqlite_utils-4.2.2.tar.gz",
+      "requires_python": ">=3.11",
+      "size": 356698,
+      "upload_time": "2026-12-10T23:23:16",
+      "upload_time_iso_8601": "2026-12-10T23:23:16.397339Z",
+      "url": "https://files.pythonhosted.org/packages/ee/8b/0a7883f71406b9b52183159c11de629f540c8dae8a0ce56f39fc6c7796ce/sqlite_utils-4.3.tar.gz",
       "yanked": false,
       "yanked_reason": null
     }
