@@ -50,7 +50,7 @@
     "yanked": false,
     "yanked_reason": null
   },
-  "last_serial": 20847036,
+  "last_serial": 45241612,
   "ownership": {
     "organization": null,
     "roles": [
@@ -153,6 +153,54 @@
         "upload_time": "2023-11-28T02:08:15",
         "upload_time_iso_8601": "2023-11-28T02:08:15.973486Z",
         "url": "https://files.pythonhosted.org/packages/56/de/174321742b6af595208fed3c5f436bb721bf2b270ce2d1b9f0ca5e816bd6/datasette-enrichments-re2-0.1a0.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.2a0": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "7fda359ef6aa873525fd44320502eb40123cb17d98ba5d31dcdb2d2a6cd5a50e"
+        },
+        "digests": {
+          "blake2b_256": "d83573b594b9d372d0559400423a126489edaa5f7dc3e687465d3e3a96b97354",
+          "md5": "4eeb3f49019e688718134dd864f8da28",
+          "sha256": "fe540e14bfa0f5783563d60bc41a6e10ce6a363ee4f9baae72dbf5f2a576b381"
+        },
+        "downloads": -1,
+        "filename": "datasette_enrichments_re2-0.2a0-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "4eeb3f49019e688718134dd864f8da28",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": ">=3.11",
+        "size": 10544,
+        "upload_time": "2026-12-17T01:02:53",
+        "upload_time_iso_8601": "2026-12-17T01:02:53.670313Z",
+        "url": "https://files.pythonhosted.org/packages/d8/35/73b594b9d372d0559400423a126489edaa5f7dc3e687465d3e3a96b97354/datasette_enrichments_re2-0.2a0-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "ad8ab41dd87bca6f2e426c2b900ea69b125d13ae2fb925bd352ee1cef82c2398",
+          "md5": "372ab9271d86b0c4e396bb7c8ca04ff6",
+          "sha256": "bd51b3118fbe8d5ea3f726dc132414db76ba26ac723bbfad7b40506b829730f1"
+        },
+        "downloads": -1,
+        "filename": "datasette_enrichments_re2-0.2a0.tar.gz",
+        "has_sig": false,
+        "md5_digest": "372ab9271d86b0c4e396bb7c8ca04ff6",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": ">=3.11",
+        "size": 11946,
+        "upload_time": "2026-12-17T01:02:54",
+        "upload_time_iso_8601": "2026-12-17T01:02:54.719963Z",
+        "url": "https://files.pythonhosted.org/packages/ad/8a/b41dd87bca6f2e426c2b900ea69b125d13ae2fb925bd352ee1cef82c2398/datasette_enrichments_re2-0.2a0.tar.gz",
         "yanked": false,
         "yanked_reason": null
       }
